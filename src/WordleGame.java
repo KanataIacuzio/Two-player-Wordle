@@ -7,14 +7,44 @@ public class WordleGame {
 	public static void main(String[] args) {
 		// Using this line so the colors show on Windows, and not just Linux
 		AnsiConsole.systemInstall();
-		// printing a green letter to test that it works
-		Ansi greenLetter = Ansi.ansi();
-		greenLetter.bg(Ansi.Color.GREEN);
-		greenLetter.fg(Ansi.Color.BLACK);
-		greenLetter.a(" A ");
-		greenLetter.reset();
-		System.out.println(greenLetter);
 
+		String secretWord = "";
+		boolean valid = false;
+
+		while (!valid) {
+			secretWord = IO.readln("Player 1 enter your 5 letter word: ");
+
+			// null is if there are no more lines to read such as reading a file with no more lines.
+			if (secretWord == null) {
+				IO.println();
+				IO.println("Closing game because there is no input.");
+				AnsiConsole.systemUninstall();
+				return;
+			}
+			secretWord = secretWord.trim().toLowerCase();
+
+			valid = secretWord.length() == 5;
+
+			// checks that every letter is valid (not a number) 
+			for (int i = 0; i < secretWord.length(); i++) {
+				char letter = secretWord.charAt(i);
+				if (letter < 'a' || letter > 'z')
+					valid = false;
+			}
+
+			if (!valid) 
+				IO.println("Not a 5 letter word. Try again.");
+		}
+		// Clears the screen so that player 2 can not see the word.
+		Ansi clearScreen = Ansi.ansi();
+		clearScreen.eraseScreen();
+		IO.print(clearScreen);
+		
+		IO.println("Player 1 has picked the word.");
 		AnsiConsole.systemUninstall();
 	}
+
+
 }
+		
+
