@@ -12,6 +12,8 @@ If the colored box is green the letter is the right letter and it is in the righ
 Every word has to be 5 letters and in the word list. If it is not in the word list or five letters long the game shows an error message and asks again for input without using up a guess. 
 When the round ends, the game shows who won and the secret word. It then updates the score. The guesser gets a point for correctly guessing the word, and the word picker gets a point if the guesser runs out of guesses. 
 Afterwards the players can switch roles and play again as many times as they want. When they stop playing, the game shows the final score and who won the match. 
+
+Diagram source file (edible in [draw.io](https://app.diagrams.net)): [docs/System_Diagram.drawio](docs/System_Diagram.drawio)
  
 ## MVP Scope 
 - Let Player 1 enter a hidden 5-letter word
