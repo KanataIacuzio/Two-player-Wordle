@@ -5,7 +5,7 @@ import org.fusesource.jansi.AnsiConsole;
 
 public class WordleGame {
 	public static void main(String[] args) {
-		// Using this line so the colors show on Windows, and not just Linux
+		// Using this line so the colors show on Windows, and not just Linux.
 		AnsiConsole.systemInstall();
 		String secretWord = fiveLetterWord("Player 1 enter your 5 letter word: ");
 		
@@ -19,12 +19,45 @@ public class WordleGame {
 		while (guess <= 6) {
 			String guessWord = fiveLetterWord("Player 2 enter guess " + guess + ": ");
 			guess++;
+
+			// colors[] holds the color for each letter of the guess (- = gray, y = yellow, g = green).
+			char[] colors = new char[5];
+			// taken[] tracks the letters so each letter in the secret word will only be matched once.
+			boolean[] taken = new boolean[5];
+
+			// loop to find the letters that are in the right spot (will be green).
+			// letters that are not green get a - for now until the next loop checks if it should be yellow.
+			for (int i = 0; i < 5; i++) {
+				if (guessWord.charAt(i) == secretWord.charAt(i)) {
+					colors[i] = 'g';
+					taken[i] = true;
+				}
+				else 
+					colors[i] = '-';
+			}
+
+			// loop finds the letters that are in the word but not in the right spot (will be yellow)
+			// have to do green first so a yellow does not take the spot of a green 
+			for (int i = 0; i < 5; i++) {
+				for (int j = 0; j < 5; j++) {
+					if (colors[i] == '-' && !taken[j] && guessWord.charAt(i) == secretWord.charAt(j)) {
+						colors[i] = 'y';
+						taken[j] = true;
+					}
+				}
+			}
+
 			IO.println("You guessed: " + guessWord);
+			IO.print("Feedback:    ");
+			for (int i = 0; i < 5; i++) {
+				IO.print(colors[i]);
+			}
+			IO.println();
 		}
 		AnsiConsole.systemUninstall();
 	}
 
-        // Method that lets both player 1 and player 2 have to enter a valid 5 letter word without repeated code
+        // Method that lets both player 1 and player 2 have to enter a valid 5 letter word without repeated code.
 	public static String fiveLetterWord(String prompt) {
 		String word = "";
 		boolean valid = false;
@@ -43,7 +76,7 @@ public class WordleGame {
 
 			valid = word.length() == 5;
 
-			// checks that every letter is valid (not a number) 
+			// checks that every letter is valid (not a number).
 			for (int i = 0; i < word.length(); i++) {
 				char letter = word.charAt(i);
 				if (letter < 'a' || letter > 'z')
