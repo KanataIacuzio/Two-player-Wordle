@@ -1,5 +1,9 @@
 import org.fusesource.jansi.Ansi;
 import org.fusesource.jansi.AnsiConsole;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
 
 // Two Player Wordle where Player 1 picks a secret word and Player 2 tries to guess it.
 
@@ -7,7 +11,27 @@ public class WordleGame {
 	public static void main(String[] args) {
 		// Using this line so the colors show on Windows, and not just Linux.
 		AnsiConsole.systemInstall();
-		String secretWord = fiveLetterWord("Player 1 enter your 5 letter word: ");
+
+		// Loads valid 5 letter words from word.txt (one word per line).
+		// If the file is not found it stops the game instead of crashing it.
+		ArrayList<String> wordList = new ArrayList<>();
+		try {
+			BufferedReader fileReader = new BufferedReader(new FileReader("words.txt"));
+			String line = fileReader.readLine();
+			// readLine() gives null when the file runs out of lines.
+			while (line != null) {
+				wordList.add(line);
+				line = fileReader.readLine();
+			}
+			fileReader.close();
+		}
+		catch (IOException e) {
+			IO.println("Can not read words.txt");
+			AnsiConsole.systemUninstall();
+			return;
+		}
+
+		String secretWord = fiveLetterWord("Player 1 enter your 5 letter word: ", wordList);
 		
 		// Clears the screen so that player 2 can not see the word.
                 Ansi clearScreen = Ansi.ansi();
@@ -19,7 +43,7 @@ public class WordleGame {
 		boolean won = false;
 
 		while (guess <= 6 && !won) {
-			String guessWord = fiveLetterWord("Player 2 enter guess " + guess + ": ");
+			String guessWord = fiveLetterWord("Player 2 enter guess " + guess + ": ", wordList);
 			guess++;
 
 			// colors[] holds the color for each letter of the guess (- = gray, y = yellow, g = green).
@@ -76,16 +100,18 @@ public class WordleGame {
 			if (guessWord.equals(secretWord)) 
 				won = true;
 
-			if (won)
-				IO.println("Player 2 wins! The word was " + secretWord.toUpperCase() + ".");
-			else 
-				IO.println("You lose (out of guesses). The word was " + secretWord.toUpperCase() + ".");
-		}
+			}
+		
+		if (won)
+                	IO.println("Player 2 wins! The word was " + secretWord.toUpperCase() + ".");
+                else
+                        IO.println("You lose (out of guesses). The word was " + secretWord.toUpperCase() + ".");
+
 		AnsiConsole.systemUninstall();
 	}
 
         // Method that lets both player 1 and player 2 have to enter a valid 5 letter word without repeated code.
-	public static String fiveLetterWord(String prompt) {
+	public static String fiveLetterWord(String prompt, ArrayList<String> wordList) {
 		String word = "";
 		boolean valid = false;
 
@@ -112,6 +138,11 @@ public class WordleGame {
 
 			if (!valid) 
 				IO.println("Not a 5 letter word. Try again.");
+			// Checks the word list after we know it is a 5 letter word. 
+			else if (!wordList.contains(word)) {
+				IO.println("That is not in the word list. Try again.");
+				valid = false;
+			}
 		}		
 		return word;
 	}
