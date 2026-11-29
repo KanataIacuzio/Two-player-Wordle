@@ -47,10 +47,26 @@ public class WordleGame {
 				}
 			}
 
-			IO.println("You guessed: " + guessWord);
-			IO.print("Feedback:    ");
+			// prints each letter in the colored box that represents the position
+			String upperCase = guessWord.toUpperCase();
 			for (int i = 0; i < 5; i++) {
-				IO.print(colors[i]);
+				Ansi coloredBox = Ansi.ansi();
+				if (colors[i] == 'g') {
+					coloredBox.bg(Ansi.Color.GREEN);
+					coloredBox.fg(Ansi.Color.BLACK);
+				}
+				else if (colors[i] == 'y') {
+					coloredBox.bg(Ansi.Color.YELLOW);
+					coloredBox.fg(Ansi.Color.BLACK);
+				}
+				else {
+					// Jansi does not have a standard gray color so I will choose a bright black to mimic it
+					coloredBox.bgBright(Ansi.Color.BLACK);
+					coloredBox.fg(Ansi.Color.BLACK);
+				}
+				coloredBox.a(" " + upperCase.charAt(i) + " ");
+				coloredBox.reset();
+				IO.print(coloredBox);
 			}
 			IO.println();
 		}
