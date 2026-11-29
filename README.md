@@ -31,17 +31,17 @@ Diagram source file (editable in [draw.io](https://app.diagrams.net)): [docs/Sys
 
 ## Steps 
 - Clone the repo and go into the folder: 
-  - `git clone https://github.com/KanataIacuzio/Two-player-Wordle.git`
-  - `cd Two-player-Wordle`
+  - git clone https://github.com/KanataIacuzio/Two-player-Wordle.git
+  - cd Two-player-Wordle
 - Compile the code: 
-  - `javac -cp library/jansi-2.4.1.jar -d bin src/*.java`
+  - javac -cp library/jansi-2.4.1.jar -d bin src/*.java
 - Run the game in a bash terminal (has to be run from the Two-player-Wordle folder so that it can find words.txt)
   - For bash
-    - `java --enable-native-access=ALL-UNNAMED -cp "bin:library/jansi-2.4.1.jar" WordleGame`
+    - java --enable-native-access=ALL-UNNAMED -cp "bin:library/jansi-2.4.1.jar" WordleGame
 
 ### Example 
 - Player 1 picks the word 
-  -`Screen clears after so that Player 2 can not see it.`
+  - Screen clears after so that Player 2 can not see it.
 - Player 1 enter your 5 letter word: maple
 - Player 1 has picked the word.
 - Player 2 enter guess 1: bda
