@@ -16,7 +16,9 @@ public class WordleGame {
 		IO.println("Player 1 has picked the word.");
 
 		int guess = 1;
-		while (guess <= 6) {
+		boolean won = false;
+
+		while (guess <= 6 && !won) {
 			String guessWord = fiveLetterWord("Player 2 enter guess " + guess + ": ");
 			guess++;
 
@@ -69,6 +71,15 @@ public class WordleGame {
 				IO.print(coloredBox);
 			}
 			IO.println();
+
+			// Win conditions and win messages
+			if (guessWord.equals(secretWord)) 
+				won = true;
+
+			if (won)
+				IO.println("Player 2 wins! The word was " + secretWord.toUpperCase() + ".");
+			else 
+				IO.println("You lose (out of guesses). The word was " + secretWord.toUpperCase() + ".");
 		}
 		AnsiConsole.systemUninstall();
 	}
