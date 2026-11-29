@@ -33,8 +33,10 @@ public class WordleGame {
 		
 		int wordPicker = 1;
 		int guesser = 2;
-
 		boolean playAgain = true;
+		
+		int player1Score = 0;
+		int player2Score = 0;
 	
 		while (playAgain) {
 			String secretWord = fiveLetterWord("Player " +  wordPicker + " enter your 5 letter word: ", wordList);
@@ -107,11 +109,26 @@ public class WordleGame {
 					won = true;
 
 				}
-		
-			if (won)
+			
+			// Guesser gets a point for correctly guessing the word.
+			// The word picker gets a point if the guesser runs out of guesses. 
+			if (won) {
                 		IO.println("Player " + guesser + " wins! The word was " + secretWord.toUpperCase() + ".");
-                	else
+				if (guesser == 2)
+					player2Score++;
+				else
+					player1Score++;
+			}
+                	else {
                         	IO.println("You lose (out of guesses). The word was " + secretWord.toUpperCase() + ".");
+				if (wordPicker == 1) {
+					player1Score++;
+				}
+				else {
+					player2Score++;
+				}
+			}
+			IO.println("Score: Player 1: " + player1Score + " | Player 2: " + player2Score);
 
 			String answer = IO.readln("Play again and switch roles? (y/n): ");
 			if (answer.trim().equalsIgnoreCase("y")) {
@@ -128,6 +145,14 @@ public class WordleGame {
 			else 
 				playAgain = false;
 			}
+			
+			IO.println("Final score: Player 1: " + player1Score + " | Player 2: " + player2Score);
+			if (player1Score > player2Score) 
+				IO.println("Player 1 wins!");
+			else if (player2Score > player1Score) 
+				IO.println("Player 2 wins!");
+			else 
+				IO.println("Tie match!");
 
 			IO.println("Thanks for playing!");
 			AnsiConsole.systemUninstall();
