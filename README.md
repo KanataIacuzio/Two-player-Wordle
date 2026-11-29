@@ -27,6 +27,7 @@ Diagram source file (editable in [draw.io](https://app.diagrams.net)): [docs/Sys
 ## Setup
 - Need Java 25 or newer (check with: java -version)
 - Need Git (to clone)
+- A bash terminal (Linux, macOS, or WSL on Windows)
 
 ## Steps 
 - Clone the repo and go into the folder: 
@@ -34,11 +35,9 @@ Diagram source file (editable in [draw.io](https://app.diagrams.net)): [docs/Sys
   - `cd Two-player-Wordle`
 - Compile the code: 
   - `javac -cp library/jansi-2.4.1.jar -d bin src/*.java`
-- Run the game (has to be run from the Two-player-Wordle folder so that it can find words.txt)
+- Run the game in a bash terminal (has to be run from the Two-player-Wordle folder so that it can find words.txt)
   - For bash
     - `java --enable-native-access=ALL-UNNAMED -cp "bin:library/jansi-2.4.1.jar" WordleGame`
-  - For PowerShell 
-    - `java --enable-native-access=ALL-UNNAMED -cp "bin;library/jansi-2.4.1.jar" WordleGame`
 
 ### Example 
 - Player 1 picks the word 
