@@ -81,6 +81,6 @@ Diagram source file (editable in [draw.io](https://app.diagrams.net)): [docs/Sys
 - [ ] Game modes like first to three wins
 
 ## Demo 
-[Video walkthrough](https://)
+[Video walkthrough](https://drive.google.com/file/d/1iYgLgmdG8Z6aRG0ZLDI60Rt8xnvgaCG0/view?usp=sharing)
 
 
